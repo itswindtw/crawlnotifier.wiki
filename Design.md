@@ -1,6 +1,5 @@
+## Architecture
 Two components: Extension, Backend API
-
-***
 
 ## App flow
 
@@ -12,14 +11,19 @@ Two components: Extension, Backend API
   * Extension has a list of monitored websites with regions in local storage.
   * Extension will compute all hashes of regions in this website, once it finds a change, it should report to backend with new hash value.
   * Backend will publish this change event on events page
-3. Extension would periodically check with events page
+3. Extension would periodically check with events page (keep it simple first)
   * If it finds an event related to its user, notify(badge) user.
 
 ## Extension Design
 (todo)
 
 ## Backend API
-(todo)
+
+    GET /urls/{website_url}/regions - [{region, hash}]
+    POST /urls/{website_url}/regions with { region, hash }
+    PATCH /urls/{website_url}/regions with [ {region, hash}, {}... ]
+    
+    GET /events - (todo)
 
 ## Issues
 
@@ -27,4 +31,4 @@ Two components: Extension, Backend API
   * To reduce amount of monitoring space, we assume that user(extension) check updates for others only if the user also subscribes on same website.
   * Xiaoyu's idea: introduce centralized task distribution in the future.
 
-* User system: since it's just a prototype, let just not implement this part.
+* User system: since it's just a prototype, let's just ignore this part.
