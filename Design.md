@@ -11,7 +11,7 @@ Two components: Extension, Backend API
   * Extension has a list of monitored websites with regions in local storage.
   * Extension will compute all hashes of regions in this website, once it finds a change, it should report to backend with new hash value.
   * Backend will publish this change event on events page
-3. Extension would periodically check with events page (keep it simple first)
+3. Extension would periodically check with a single event page (keep it simple first)
   * If it finds an event related to its user, notify(badge) user.
 
 ## Extension Design
