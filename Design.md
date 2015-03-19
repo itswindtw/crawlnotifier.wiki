@@ -30,5 +30,6 @@ Two components: Extension, Backend API
 * Scalability
   * To reduce amount of monitoring space, we assume that user(extension) check updates for others only if the user also subscribes on same website.
   * Xiaoyu's idea: introduce centralized task distribution in the future.
+  * Meng: We can make server publish least updated monitor and make extension automatically perform checking on the background.
 
 * User system: since it's just a prototype, let's just ignore this part.
