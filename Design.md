@@ -6,6 +6,7 @@ Two components: Extension, Backend API
 1. User can register a monitor for a region of a website.
   * Extension lets user specify the region to monitor.
   * During region selection, extension shows existing monitor regions to help users cluster their regions.
+    * extension access /urls/{url} to fetch region data
   * After selection, extension registers the region with backend: { url, region, hash }
 2. When user enters a monitored website
   * Extension has a list of monitored websites with regions in local storage.
@@ -19,9 +20,9 @@ Two components: Extension, Backend API
 
 ## Backend API
 
-    GET /urls/{website_url}/regions - [{region, hash}]
-    POST /urls/{website_url}/regions with { region, hash }
-    PATCH /urls/{website_url}/regions with [ {region, hash}, {}... ]
+    GET /urls/{url} - {regions: [{region, hash}, {region, hash}...]}
+    POST /urls/{url} with { regions: [{region, hash}] }
+    PATCH /urls/{url} with { regions: [{region, hash}] }   # semantic: update only
     
     GET /events - (todo)
 
