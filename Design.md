@@ -20,9 +20,9 @@ Two components: Extension, Backend API
 
 ## Backend API
 
-    GET /urls/{url} - {regions: [{region, hash}, {region, hash}...]}
-    POST /urls/{url} with { regions: [{region, hash}] }
-    PATCH /urls/{url} with { regions: [{region, hash}] }   # semantic: update only
+    GET /urls/{url} - {regions: [{index, hash}, {index, hash}...]}
+    POST /urls/{url} with { regions: [{index, hash}] }
+    PATCH /urls/{url} with { regions: [{index, hash}] }   # semantic: update only
     
     GET /events - (todo)
 
