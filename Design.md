@@ -24,7 +24,8 @@ Two components: Extension, Backend API
     POST /urls/{url} with { regions: [{index, hash}] }
     PUT /urls/{url} with { regions: [{index, hash}] }   # semantic: update only, no need for patch
     
-    GET /events - (todo)
+    GET /events/latest - { data: [ {id, url, index, hash} ], paging: { start, end, next, prev } }
+    GET /events?start_at=xxx
 
 ## Issues
 
@@ -34,3 +35,7 @@ Two components: Extension, Backend API
   * Meng: We can make server publish least updated monitor and make extension automatically perform checking on the background.
 
 * User system: since it's just a prototype, let's just ignore this part.
+
+## Future works
+* Server will scan old monitor itself to prevent starvation
+* cache change events
